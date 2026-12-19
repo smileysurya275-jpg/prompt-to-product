@@ -2,807 +2,611 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
-  <title>Prompt to Product | AI Toolkit</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b16">
+<title>Prompt to Product | AI Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+:root {
+  --bg:#0b0b16;
+  --panel:#141426;
+  --panel2:#1b1b31;
+  --line:#30304a;
+  --text:#f6f4ff;
+  --muted:#aaa8c2;
+  --purple:#a78bfa;
+  --pink:#f0abfc;
+  --green:#86efac;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: #f5f7ff;
-      line-height: 1.6;
-    }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+a {text-decoration:none;color:inherit}
 
-    html {
-      scroll-behavior: smooth;
-    }
+.ambient {
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(ellipse at 10% 10%,#5b21b622,transparent 35%),
+   radial-gradient(ellipse at 90% 30%,#db277722,transparent 32%),
+   radial-gradient(ellipse at 50% 100%,#4338ca18,transparent 40%);
+}
+.nav {
+  height:76px;position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 7%;background:#0b0b16eF;
+  border-bottom:1px solid var(--line);backdrop-filter:blur(18px);
+}
+.brand {
+  font-family:'Space Grotesk';font-size:21px;font-weight:700;
+  background:linear-gradient(90deg,var(--purple),var(--pink));
+  color:transparent;background-clip:text;
+}
+.navlinks {display:flex;gap:24px;align-items:center}
+.navlinks a {font-size:13px;color:var(--muted)}
+.navlinks a:hover {color:white}
+.nav-cta,.btn {
+  border:0;border-radius:10px;padding:12px 18px;
+  background:linear-gradient(100deg,#8b5cf6,#c084fc);
+  color:white;font-weight:700;transition:.25s;
+}
+.nav-cta:hover,.btn:hover {transform:translateY(-2px);filter:brightness(1.12)}
+.menu {display:none;background:none;border:0;color:white;font-size:25px}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(11, 16, 32, 0.95);
-      border-bottom: 1px solid #263149;
-      padding: 17px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+.hero {
+  max-width:1100px;margin:auto;padding:100px 24px 75px;text-align:center;
+  animation:rise .8s ease both;
+}
+.eyebrow {
+  display:inline-flex;gap:8px;align-items:center;
+  border:1px solid #8061c955;background:#a78bfa12;
+  color:#d7c5ff;padding:8px 15px;border-radius:50px;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+}
+.dot {width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1 {
+  font-family:'Space Grotesk';font-size:clamp(42px,7vw,76px);
+  line-height:1.08;letter-spacing:-3px;margin:25px 0 20px;
+}
+.gradient {
+  background:linear-gradient(100deg,#a78bfa,#f0abfc,#93c5fd);
+  color:transparent;background-clip:text;
+}
+.hero p {max-width:680px;margin:auto;color:var(--muted);font-size:17px}
+.hero-actions {display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn-outline {
+  border:1px solid var(--line);background:#ffffff08;color:white;
+  padding:12px 18px;border-radius:10px;font-weight:600;
+}
+.btn-outline:hover {border-color:var(--purple);background:#a78bfa12}
+.hero-note {font-size:12px;color:#85839e;margin-top:18px}
 
-    .logo {
-      font-size: 21px;
-      font-weight: bold;
-      color: #a78bfa;
-    }
+.container {width:min(1080px,90%);margin:auto}
+.section {padding:55px 0}
+.section-head {margin-bottom:25px}
+.kicker {color:var(--purple);font-size:12px;font-weight:800;letter-spacing:1.5px}
+.section h2 {font:700 clamp(26px,4vw,36px) 'Space Grotesk';margin:7px 0}
+.section-head p {color:var(--muted);max-width:680px;font-size:14px}
 
-    nav {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
+.panel {
+  background:linear-gradient(145deg,#17172b,#111120);
+  border:1px solid var(--line);border-radius:18px;padding:27px;
+  box-shadow:0 20px 60px #0003;
+}
+.panel-title {display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.panel-icon {
+  width:43px;height:43px;display:grid;place-items:center;
+  border-radius:12px;background:#a78bfa18;font-size:21px;
+}
+.panel-title h3 {font:600 19px 'Space Grotesk'}
+.panel-title p {font-size:12px;color:var(--muted)}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field {display:flex;flex-direction:column;gap:8px}
+.field.full {grid-column:1/-1}
+label {font-size:13px;font-weight:700;color:#dedbee}
+input,textarea,select {
+  width:100%;background:#0c0c19;border:1px solid #35354e;
+  color:white;border-radius:10px;padding:13px 14px;outline:none;
+}
+input:focus,textarea:focus,select:focus {border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa18}
+textarea {min-height:105px;resize:vertical}
+select option {background:#141426}
+.hint {font-size:11px;color:#8987a1}
+.form-actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.small-btn {
+  background:#25253c;border:1px solid #3a3a55;color:white;
+  padding:10px 15px;border-radius:9px;font-size:13px;
+}
+.small-btn:hover {border-color:var(--purple)}
+.status {font-size:12px;color:var(--green);margin-top:12px;min-height:18px}
 
-    nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 14px;
-    }
+.stepsbar {
+  display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:20px;
+}
+.step-tab {
+  background:#171729;border:1px solid var(--line);color:var(--muted);
+  border-radius:10px;padding:12px 7px;text-align:center;font-size:12px;
+}
+.step-tab.active {border-color:var(--purple);background:#a78bfa18;color:white}
+.step-tab.done {border-color:#3c9462;color:var(--green)}
+.step-tab b {display:block;font-size:16px;margin-bottom:3px}
+.progress {height:5px;background:#26263b;border-radius:10px;margin:15px 0 25px;overflow:hidden}
+.progress-fill {height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#f0abfc);transition:.4s}
+.step-content {animation:rise .35s ease}
+.step-content h3 {font:600 23px 'Space Grotesk';margin-bottom:6px}
+.step-content>p {font-size:13px;color:var(--muted);margin-bottom:20px}
+.prompt-box {
+  background:#0c0c19;border:1px solid #35354e;border-radius:12px;
+  padding:17px;margin:15px 0;
+}
+.prompt-box .label {font-size:11px;color:var(--purple);font-weight:800;letter-spacing:1px}
+.prompt-box p {font-size:13px;color:#d0cde2;margin-top:8px;white-space:pre-wrap}
+.answer-area {min-height:160px}
+.step-actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.step-actions .btn {margin-left:auto}
+.hidden {display:none!important}
 
-    nav a:hover {
-      color: #a78bfa;
-    }
+.feature-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature {
+  background:#151528;border:1px solid var(--line);border-radius:15px;
+  padding:21px;transition:.25s;
+}
+.feature:hover {transform:translateY(-5px);border-color:#a78bfa88}
+.feature .emoji {font-size:25px;margin-bottom:13px}
+.feature h3 {font:600 16px 'Space Grotesk';margin-bottom:7px}
+.feature p {font-size:12px;color:var(--muted)}
+.role-grid {display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.role {background:#151528;border:1px solid var(--line);border-radius:13px;padding:17px}
+.role strong {display:block;font-size:13px;margin:8px 0}
+.role p {font-size:11px;color:var(--muted)}
+.tip-list {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tip {padding:15px;background:#151528;border:1px solid var(--line);border-radius:12px;font-size:13px;color:#d0cde2}
+.tip span {color:var(--green);margin-right:7px}
 
-    .hero {
-      text-align: center;
-      padding: 85px 20px 65px;
-      background:
-        radial-gradient(ellipse at top, #30245d 0%, #0b1020 65%);
-    }
+.footer {border-top:1px solid var(--line);padding:30px 6%;text-align:center;color:#85839e;font-size:12px}
+.toast {
+  position:fixed;bottom:25px;right:25px;background:#24243a;
+  border:1px solid #7770a0;padding:13px 18px;border-radius:10px;
+  opacity:0;transform:translateY(15px);transition:.25s;z-index:50;
+}
+.toast.show {opacity:1;transform:translateY(0)}
+@keyframes rise {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 
-    .tag {
-      display: inline-block;
-      color: #c4b5fd;
-      border: 1px solid #55438c;
-      background: #211b3c;
-      padding: 7px 15px;
-      border-radius: 30px;
-      font-size: 12px;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-
-    h1 span {
-      color: #a78bfa;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #aab5ca;
-      font-size: 17px;
-    }
-
-    .primary-btn {
-      display: inline-block;
-      background: #8b5cf6;
-      color: white;
-      padding: 13px 25px;
-      border-radius: 9px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-weight: bold;
-      margin-top: 25px;
-    }
-
-    .primary-btn:hover {
-      background: #7c3aed;
-    }
-
-    .container {
-      width: 88%;
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    section {
-      padding: 55px 0;
-    }
-
-    .section-title {
-      font-size: 29px;
-      margin-bottom: 10px;
-    }
-
-    .section-description {
-      color: #9caac1;
-      margin-bottom: 28px;
-    }
-
-    .card {
-      background: #141c30;
-      border: 1px solid #293550;
-      padding: 25px;
-      border-radius: 15px;
-      margin-bottom: 22px;
-    }
-
-    .card h3 {
-      color: #c4b5fd;
-      margin-bottom: 15px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      color: #cbd5e1;
-      font-size: 14px;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      background: #0c1426;
-      color: white;
-      border: 1px solid #34415e;
-      border-radius: 8px;
-      padding: 12px;
-      font: inherit;
-      outline: none;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: #a78bfa;
-    }
-
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 17px;
-    }
-
-    button {
-      cursor: pointer;
-      font: inherit;
-    }
-
-    .secondary-btn {
-      background: #263149;
-      color: #e2e8f0;
-      border: 1px solid #405071;
-      padding: 10px 17px;
-      border-radius: 8px;
-    }
-
-    .secondary-btn:hover {
-      background: #354361;
-    }
-
-    .workflow {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .prompt-card {
-      background: #141c30;
-      border: 1px solid #293550;
-      border-radius: 13px;
-      padding: 22px;
-    }
-
-    .prompt-number {
-      color: #a78bfa;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 7px;
-    }
-
-    .prompt-card h3 {
-      margin-bottom: 10px;
-    }
-
-    .prompt-card p {
-      color: #aab5ca;
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    .prompt-output {
-      min-height: 110px;
-      font-size: 13px;
-      background: #090f1e;
-    }
-
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-    }
-
-    .role {
-      background: #141c30;
-      border: 1px solid #293550;
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .role .emoji {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .role p {
-      color: #aab5ca;
-      font-size: 13px;
-      margin-top: 8px;
-    }
-
-    .tips {
-      padding-left: 20px;
-      color: #bdc8dc;
-    }
-
-    .tips li {
-      margin-bottom: 12px;
-    }
-
-    .footer {
-      border-top: 1px solid #293550;
-      text-align: center;
-      padding: 28px 15px;
-      color: #8996ad;
-      font-size: 13px;
-    }
-
-    .notice {
-      color: #a78bfa;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-
-    @media (max-width: 750px) {
-      header {
-        flex-direction: column;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 13px;
-      }
-
-      .form-grid, .workflow {
-        grid-template-columns: 1fr;
-      }
-
-      .role-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .container {
-        width: 92%;
-      }
-    }
-
-    @media (max-width: 430px) {
-      .role-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+@media(max-width:800px) {
+  .nav {padding:0 5%}
+  .navlinks {display:none;position:absolute;top:75px;left:0;right:0;background:#111120;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+  .navlinks.open {display:flex}
+  .menu {display:block}
+  .role-grid {grid-template-columns:repeat(2,1fr)}
+  .stepsbar {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px) {
+  .hero {padding:75px 18px 50px}
+  h1 {letter-spacing:-1.5px}
+  .container {width:92%}
+  .form-grid,.feature-grid,.tip-list {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  .panel {padding:18px}
+  .role-grid {grid-template-columns:1fr 1fr}
+  .step-tab {font-size:10px}
+  .step-actions .btn {margin-left:0}
+}
+</style>
 </head>
 
 <body>
+<div class="ambient"></div>
 
-<header>
-  <div class="logo">✦ Prompt to Product</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#team">Team Details</a>
-    <a href="#workflow">Prompts</a>
+<header class="nav">
+  <a class="brand" href="#home">✦ Prompt to Product</a>
+  <nav class="navlinks" id="navlinks">
+    <a href="#how">How it works</a>
+    <a href="#team">Team Card</a>
+    <a href="#workflow">Prompt Studio</a>
     <a href="#roles">Team Roles</a>
-    <a href="#tips">Tips</a>
+    <a href="#safety">Safety</a>
   </nav>
+  <button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <a href="#team" class="nav-cta">Start a project ↗</a>
 </header>
 
 <main>
+<section class="hero" id="home">
+  <div class="eyebrow"><span class="dot"></span> YOUR AI HACKATHON WORKSPACE</div>
+  <h1>Take your idea<br>to the <span class="gradient">next level.</span></h1>
+  <p>One idea. Six intelligent steps. One complete product-building prompt. Plan your project, guide your AI tools and turn your idea into a working product.</p>
+  <div class="hero-actions">
+    <a href="#team" class="btn">Create your project →</a>
+    <a href="#how" class="btn-outline">Explore the workflow</a>
+  </div>
+  <div class="hero-note">Your project details are saved in this browser on this device.</div>
+</section>
 
-  <section class="hero" id="home">
-    <div class="tag">AI-POWERED PROJECT DEVELOPMENT TOOLKIT</div>
-    <h1>Turn Your <span>Idea</span><br>Into a Product.</h1>
-    <p>
-      A simple AI-powered toolkit that helps hackathon teams
-      transform their problem statements into structured,
-      innovative and development-ready applications.
-    </p>
-    <a href="#team" class="primary-btn">Start Building →</a>
-  </section>
+<section class="section" id="how">
+<div class="container">
+  <div class="section-head">
+    <div class="kicker">THE PROCESS</div>
+    <h2>From idea to product, step by step.</h2>
+    <p>Complete each stage in order. Use the generated prompt with your AI tool, then paste its response into the answer box to give the next stage more context.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature"><div class="emoji">💡</div><h3>Understand</h3><p>Clarify the problem, target users and real-world need.</p></article>
+    <article class="feature"><div class="emoji">🔎</div><h3>Validate</h3><p>Evaluate feasibility, alternatives and meaningful innovation.</p></article>
+    <article class="feature"><div class="emoji">🧭</div><h3>Plan</h3><p>Define the product, features, users and MVP.</p></article>
+    <article class="feature"><div class="emoji">🏗️</div><h3>Architect</h3><p>Plan frontend, backend, database and APIs.</p></article>
+    <article class="feature"><div class="emoji">🎨</div><h3>Design</h3><p>Build a consistent interface and user journey.</p></article>
+    <article class="feature"><div class="emoji">🚀</div><h3>Build</h3><p>Combine everything into one complete development prompt.</p></article>
+  </div>
+</div>
+</section>
 
-  <section id="team">
-    <div class="container">
-      <h2 class="section-title">01. Project Information</h2>
-      <p class="section-description">
-        Enter your project details. They will be used to generate
-        customized AI prompts.
-      </p>
-
-      <div class="card">
-        <h3>🚀 Team & Project Details</h3>
-
-        <div class="form-grid">
-
-          <div class="field">
-            <label for="teamName">Team Name</label>
-            <input id="teamName" placeholder="Enter your team name">
-          </div>
-
-          <div class="field">
-            <label for="appName">Application Name</label>
-            <input id="appName" placeholder="Enter application name">
-          </div>
-
-          <div class="field">
-            <label for="domain">Project Domain</label>
-            <select id="domain">
-              <option value="">Select domain</option>
-              <option>Smart City</option>
-              <option>Community Welfare</option>
-              <option>Healthcare</option>
-              <option>Education</option>
-              <option>Agriculture</option>
-              <option>Environment</option>
-              <option>Cybersecurity</option>
-              <option>Artificial Intelligence</option>
-              <option>Other</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="members">Team Members</label>
-            <input id="members" placeholder="Example: 4">
-          </div>
-
-          <div class="field full">
-            <label for="problem">Problem Statement</label>
-            <textarea id="problem" placeholder="Explain the problem you want to solve..."></textarea>
-          </div>
-
-          <div class="field full">
-            <label for="idea">Your Proposed Idea</label>
-            <textarea id="idea" placeholder="Describe your proposed solution..."></textarea>
-          </div>
-
-          <div class="field full">
-            <label for="features">Main Features</label>
-            <textarea id="features" placeholder="Enter your important application features..."></textarea>
-          </div>
-
-        </div>
-
-        <div class="actions">
-          <button class="primary-btn" onclick="generatePrompts()">
-            Generate Prompts
-          </button>
-
-          <button class="secondary-btn" onclick="saveData()">
-            Save on Device
-          </button>
-
-          <button class="secondary-btn" onclick="loadData()">
-            Load Saved Data
-          </button>
-
-          <button class="secondary-btn" onclick="clearData()">
-            Clear
-          </button>
-        </div>
-
-        <p class="notice" id="saveStatus"></p>
+<section class="section" id="team">
+<div class="container">
+  <div class="section-head">
+    <div class="kicker">01 / START HERE</div>
+    <h2>Your team card</h2>
+    <p>Write your problem and idea once. The prompt workflow will reuse these details at every stage.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-title">
+      <div class="panel-icon">🚀</div>
+      <div><h3>Project information</h3><p>Complete the details below to begin.</p></div>
+    </div>
+    <div class="form-grid">
+      <div class="field full">
+        <label for="problem">Problem statement *</label>
+        <textarea id="problem" placeholder="Who has the problem? What goes wrong? Why does it matter?"></textarea>
+      </div>
+      <div class="field full">
+        <label for="idea">Your idea *</label>
+        <textarea id="idea" placeholder="What will you build, and how will it help?"></textarea>
+      </div>
+      <div class="field">
+        <label for="teamName">Team name</label>
+        <input id="teamName" placeholder="e.g. Byte Biryani">
+      </div>
+      <div class="field">
+        <label for="appName">App name</label>
+        <input id="appName" placeholder="Your product name">
+      </div>
+      <div class="field">
+        <label for="domain">Project domain</label>
+        <select id="domain">
+          <option value="">Choose a domain</option>
+          <option>Smart City</option><option>Community Welfare</option>
+          <option>Healthcare</option><option>Education</option>
+          <option>Agriculture</option><option>Environment</option>
+          <option>Cybersecurity</option><option>Artificial Intelligence</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="teamSize">Team size</label>
+        <select id="teamSize">
+          <option>2</option><option>3</option><option selected>4</option>
+          <option>5</option><option>6</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="aiRole">What should AI do in your app? (Optional)</label>
+        <textarea id="aiRole" placeholder="e.g. Understand user requests, recommend solutions, summarize information..."></textarea>
+      </div>
+      <div class="field full">
+        <label for="notes">Earlier prompts or notes (Optional)</label>
+        <textarea id="notes" placeholder="Paste your existing notes or requirements here..."></textarea>
       </div>
     </div>
-  </section>
-
-  <section id="workflow">
-    <div class="container">
-      <h2 class="section-title">02. AI Prompt Workflow</h2>
-      <p class="section-description">
-        Follow the prompts one by one. Copy each prompt and paste it
-        into your preferred AI tool.
-      </p>
-
-      <div class="workflow">
-
-        <div class="prompt-card">
-          <div class="prompt-number">PROMPT 01</div>
-          <h3>💡 Idea Analysis</h3>
-          <p>Understand the problem and improve your project idea.</p>
-          <textarea class="prompt-output" id="prompt1" readonly
-            placeholder="Click Generate Prompts above..."></textarea>
-          <button class="secondary-btn" onclick="copyPrompt('prompt1')">
-            Copy Prompt
-          </button>
-        </div>
-
-        <div class="prompt-card">
-          <div class="prompt-number">PROMPT 02</div>
-          <h3>🏗️ System Architecture</h3>
-          <p>Plan the frontend, backend, database and technology stack.</p>
-          <textarea class="prompt-output" id="prompt2" readonly
-            placeholder="Your architecture prompt will appear here..."></textarea>
-          <button class="secondary-btn" onclick="copyPrompt('prompt2')">
-            Copy Prompt
-          </button>
-        </div>
-
-        <div class="prompt-card">
-          <div class="prompt-number">PROMPT 03</div>
-          <h3>🎨 UI/UX Development</h3>
-          <p>Create a responsive and user-friendly interface.</p>
-          <textarea class="prompt-output" id="prompt3" readonly
-            placeholder="Your UI/UX prompt will appear here..."></textarea>
-          <button class="secondary-btn" onclick="copyPrompt('prompt3')">
-            Copy Prompt
-          </button>
-        </div>
-
-        <div class="prompt-card">
-          <div class="prompt-number">PROMPT 04</div>
-          <h3>⚙️ Full-Stack Development</h3>
-          <p>Build the application with working features and integrations.</p>
-          <textarea class="prompt-output" id="prompt4" readonly
-            placeholder="Your development prompt will appear here..."></textarea>
-          <button class="secondary-btn" onclick="copyPrompt('prompt4')">
-            Copy Prompt
-          </button>
-        </div>
-
-        <div class="prompt-card">
-          <div class="prompt-number">PROMPT 05</div>
-          <h3>🧪 Testing & Debugging</h3>
-          <p>Find errors, test features and improve reliability.</p>
-          <textarea class="prompt-output" id="prompt5" readonly
-            placeholder="Your testing prompt will appear here..."></textarea>
-          <button class="secondary-btn" onclick="copyPrompt('prompt5')">
-            Copy Prompt
-          </button>
-        </div>
-
-        <div class="prompt-card">
-          <div class="prompt-number">FINAL PROMPT</div>
-          <h3>🚀 Final Product Review</h3>
-          <p>Prepare your final project for a hackathon demonstration.</p>
-          <textarea class="prompt-output" id="prompt6" readonly
-            placeholder="Your final prompt will appear here..."></textarea>
-          <button class="secondary-btn" onclick="copyPrompt('prompt6')">
-            Copy Prompt
-          </button>
-        </div>
-
-      </div>
+    <div class="form-actions">
+      <button class="btn" onclick="startWorkflow()">Start with Prompt 1 →</button>
+      <button class="small-btn" onclick="showExample()">Show example</button>
+      <button class="small-btn" onclick="saveProject()">Save on this device</button>
+      <button class="small-btn" onclick="clearProject()">Clear everything</button>
     </div>
-  </section>
+    <div class="status" id="saveStatus" aria-live="polite"></div>
+  </div>
+</div>
+</section>
 
-  <section id="roles">
-    <div class="container">
-      <h2 class="section-title">03. Team Roles</h2>
-      <p class="section-description">
-        Divide responsibilities to complete your project efficiently.
-      </p>
+<section class="section hidden" id="workflow">
+<div class="container">
+  <div class="section-head">
+    <div class="kicker">02 / PROMPT STUDIO</div>
+    <h2>Your guided AI workflow</h2>
+    <p>Run each prompt in your AI tool. Paste its answer below, then continue to the next stage.</p>
+  </div>
+  <div class="stepsbar" id="stepsbar"></div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="panel" id="stepPanel"></div>
+</div>
+</section>
 
-      <div class="role-grid">
-        <div class="role">
-          <div class="emoji">🎨</div>
-          <h3>Frontend Developer</h3>
-          <p>Design pages, components, forms and responsive layouts.</p>
-        </div>
+<section class="section" id="roles">
+<div class="container">
+  <div class="section-head">
+    <div class="kicker">03 / TEAM COLLABORATION</div>
+    <h2>Team of five: who does what?</h2>
+    <p>Give everyone a clear responsibility. For smaller teams, combine roles.</p>
+  </div>
+  <div class="role-grid">
+    <div class="role"><div>🧑‍✈️</div><strong>Captain</strong><p>Coordinates the team, tracks time and keeps project notes together.</p></div>
+    <div class="role"><div>🔍</div><strong>Researcher</strong><p>Checks the problem, users, facts and existing solutions.</p></div>
+    <div class="role"><div>📊</div><strong>Business lead</strong><p>Explores users, value, feasibility and project impact.</p></div>
+    <div class="role"><div>🎨</div><strong>Product thinker</strong><p>Plans user journeys, features and the interface.</p></div>
+    <div class="role"><div>💻</div><strong>Builder</strong><p>Integrates the final prompt and develops the application.</p></div>
+  </div>
+</div>
+</section>
 
-        <div class="role">
-          <div class="emoji">⚙️</div>
-          <h3>Backend Developer</h3>
-          <p>Build APIs, authentication and server-side functionality.</p>
-        </div>
-
-        <div class="role">
-          <div class="emoji">🧠</div>
-          <h3>AI Developer</h3>
-          <p>Implement AI features, model integrations and analysis.</p>
-        </div>
-
-        <div class="role">
-          <div class="emoji">🧪</div>
-          <h3>Integration & Testing</h3>
-          <p>Connect modules, test workflows and prepare the demo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tips">
-    <div class="container">
-      <h2 class="section-title">04. Important Tips</h2>
-      <p class="section-description">
-        Keep these points in mind while building your application.
-      </p>
-
-      <div class="card">
-        <ul class="tips">
-          <li>Clearly understand your problem statement before coding.</li>
-          <li>Choose technologies your team can actually implement.</li>
-          <li>Build and test one feature at a time.</li>
-          <li>Never expose API keys or passwords in frontend code.</li>
-          <li>Check AI-generated code before using it in your project.</li>
-          <li>Test your application before the final demonstration.</li>
-          <li>Use genuine data and clearly identify demo data.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
+<section class="section" id="safety">
+<div class="container">
+  <div class="section-head">
+    <div class="kicker">04 / RESPONSIBLE AI</div>
+    <h2>Before you trust the answer</h2>
+    <p>AI can help your team move faster, but your team is responsible for checking the result.</p>
+  </div>
+  <div class="tip-list">
+    <div class="tip"><span>✓</span> Check facts, statistics and links before using them.</div>
+    <div class="tip"><span>✓</span> Talk to real users and validate assumptions.</div>
+    <div class="tip"><span>✓</span> Never share passwords, API keys or private information.</div>
+    <div class="tip"><span>✓</span> Test generated code before using it in your project.</div>
+    <div class="tip"><span>✓</span> Make sure AI-generated claims match actual features.</div>
+    <div class="tip"><span>✓</span> Keep a human review step for important decisions.</div>
+  </div>
+</div>
+</section>
 </main>
 
 <footer class="footer">
-  <p>✦ Prompt to Product</p>
-  <p>From Idea to Innovation | Built for Hackathon Teams</p>
-  <p>© 2026 Prompt to Product. All rights reserved.</p>
+  <div class="brand">✦ Prompt to Product</div>
+  <p>From idea to innovation · Your answers stay in this browser.</p>
+  <p>© 2026 Prompt to Product Studio</p>
 </footer>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-  function getValue(id) {
-    return document.getElementById(id).value.trim();
+const stages = [
+  {
+    name:"Problem Discovery", short:"Discover", icon:"💡",
+    intro:"Understand the real problem before choosing a solution.",
+    task:"Analyze the problem, target users, root causes and impact. Separate known facts from assumptions. Suggest questions we should ask real users.",
+    output:"Problem summary, target users, root causes, assumptions and validation questions."
+  },
+  {
+    name:"Idea Validation", short:"Validate", icon:"🔎",
+    intro:"Evaluate whether the proposed idea is useful and feasible.",
+    task:"Evaluate the proposed idea. Compare it with existing approaches where reliable information is available. Identify gaps, limitations, risks and realistic differentiation. Do not claim it is the world's first.",
+    output:"Idea assessment, alternatives, differentiators, feasibility and risks."
+  },
+  {
+    name:"Product Planning", short:"Plan", icon:"🧭",
+    intro:"Turn the idea into a practical product plan.",
+    task:"Define target users, user journeys, essential MVP features, optional future features, acceptance criteria and a realistic demonstration scenario.",
+    output:"Product requirements, user stories, MVP scope and demo flow."
+  },
+  {
+    name:"Technical Architecture", short:"Architect", icon:"🏗️",
+    intro:"Plan the technology and system structure.",
+    task:"Design the frontend, backend, database, API endpoints, authentication, data flow, deployment and security. Explain each technology choice and keep the architecture feasible for the team.",
+    output:"Technology stack, architecture, database entities, API plan and deployment design."
+  },
+  {
+    name:"UI/UX Design", short:"Design", icon:"🎨",
+    intro:"Plan the experience users will actually see.",
+    task:"Create a responsive design system, page list, navigation, dashboard layout, component descriptions, accessibility requirements and detailed screen-by-screen UI instructions.",
+    output:"Design system, page structure, screen descriptions and component plan."
+  },
+  {
+    name:"Final Build Prompt", short:"Build", icon:"🚀",
+    intro:"Combine all previous work into one development-ready prompt.",
+    task:"Combine the original project details and all five previous outputs. Create one complete prompt for an AI coding assistant to build the application. Include architecture, features, pages, database, APIs, security, testing, setup commands and deployment. Clearly separate required MVP features from future enhancements.",
+    output:"One complete, self-contained development prompt."
   }
+];
 
-  function generatePrompts() {
-    const team = getValue("teamName") || "My Team";
-    const app = getValue("appName") || "My Application";
-    const domain = getValue("domain") || "General";
-    const members = getValue("members") || "Not specified";
-    const problem = getValue("problem") || "Problem not provided";
-    const idea = getValue("idea") || "Idea not provided";
-    const features = getValue("features") || "Features not provided";
+let currentStage = 0;
+let answers = Array(6).fill("");
 
-    const context = `
-Project: ${app}
-Team: ${team}
-Domain: ${domain}
-Team Members: ${members}
-Problem Statement: ${problem}
-Proposed Idea: ${idea}
-Main Features: ${features}
-`;
+function val(id){return document.getElementById(id).value.trim()}
+function project(){
+ return {
+  problem:val("problem"),idea:val("idea"),team:val("teamName"),
+  app:val("appName"),domain:val("domain"),size:val("teamSize"),
+  ai:val("aiRole"),notes:val("notes")
+ };
+}
+function contextText(){
+ const p=project();
+ return `PROJECT: ${p.app || "Not named"}
+TEAM: ${p.team || "Not named"} (${p.size} members)
+DOMAIN: ${p.domain || "Not specified"}
+PROBLEM: ${p.problem}
+IDEA: ${p.idea}
+WHAT AI SHOULD DO: ${p.ai || "To be determined"}
+EARLIER NOTES: ${p.notes || "None"}`;
+}
+function makePrompt(i){
+ const previous=answers.slice(0,i).map((a,n)=>`OUTPUT FROM STEP ${n+1} – ${stages[n].name}:\n${a || "Not completed"}`).join("\n\n");
+ return `Act as a senior product strategist, software architect and hackathon mentor.
 
-    const prompts = [
-      `Act as a senior product strategist and hackathon mentor.
+PROJECT DETAILS:
+${contextText()}
 
-Analyze this project:
-${context}
+YOUR TASK:
+${stages[i].task}
 
-Explain:
-1. The actual problem.
-2. Target users.
-3. Proposed solution.
-4. Existing limitations.
-5. Innovation opportunities.
-6. MVP features.
-7. Project feasibility.
+${previous ? "PREVIOUS WORK – use this as context:\n"+previous : ""}
 
-Be realistic. Do not invent claims of uniqueness.`,
+REQUIREMENTS:
+- Be specific, practical and honest.
+- Do not invent research, facts, sources or implemented features.
+- Clearly label assumptions and items needing validation.
+- Keep the solution realistic for the stated team size.
+- Organize your response with clear headings.
 
-      `Act as a senior software architect.
-
-Design the complete system architecture for:
-${context}
-
-Provide:
-1. Frontend architecture.
-2. Backend architecture.
-3. Database design.
-4. API endpoints.
-5. Authentication and user roles.
-6. Technology stack with reasons.
-7. Data flow diagram.
-8. Deployment architecture.
-
-Make the architecture practical for a hackathon team.`,
-
-      `Act as an expert UI/UX designer.
-
-Design a complete responsive interface for:
-${context}
-
-Provide:
-1. Design system and color palette.
-2. Page structure.
-3. Navigation.
-4. Dashboard layouts.
-5. Forms and components.
-6. Mobile responsiveness.
-7. Accessibility guidelines.
-8. User journey.
-
-Create a modern, professional interface. Avoid unnecessary decoration.`,
-
-      `Act as a senior full-stack developer.
-
-Build the application:
-${context}
-
-Requirements:
-1. Create a working frontend.
-2. Build backend APIs.
-3. Connect the database.
-4. Implement all essential features.
-5. Integrate AI only where useful.
-6. Validate all inputs.
-7. Handle errors properly.
-8. Secure user data and API keys.
-9. Test every major workflow.
-
-Provide code in organized files. Do not use fake buttons or pretend functionality. Build step by step.`,
-
-      `Act as a QA engineer.
-
-Test this application:
-${context}
-
-Prepare:
-1. Functional test cases.
-2. API test cases.
-3. Database validation.
-4. UI responsiveness tests.
-5. Authentication tests.
-6. Error handling tests.
-7. Security checks.
-8. Bug fixing recommendations.
-
-Identify incomplete features honestly.`,
-
-      `Act as a hackathon project mentor and technical reviewer.
-
-Review the final application:
-${context}
-
-Prepare:
-1. Project overview.
-2. Problem and solution explanation.
-3. Architecture explanation.
-4. AI functionality explanation.
-5. Key innovations.
-6. Live demo sequence.
-7. Technical limitations.
-8. Future enhancements.
-9. Presentation and judging preparation.
-
-Use only features that are actually implemented.`
-    ];
-
-    prompts.forEach((prompt, index) => {
-      document.getElementById("prompt" + (index + 1)).value =
-        prompt.trim();
-    });
-
-    document.getElementById("saveStatus").textContent =
-      "✓ Six customized prompts generated successfully.";
-
-    document.getElementById("workflow").scrollIntoView({
-      behavior: "smooth"
-    });
-  }
-
-  function saveData() {
-    const ids = [
-      "teamName", "appName", "domain",
-      "members", "problem", "idea", "features"
-    ];
-
-    const data = {};
-
-    ids.forEach(id => {
-      data[id] = getValue(id);
-    });
-
-    localStorage.setItem("promptProductData", JSON.stringify(data));
-
-    document.getElementById("saveStatus").textContent =
-      "✓ Project details saved on this device.";
-  }
-
-  function loadData() {
-    const saved = localStorage.getItem("promptProductData");
-
-    if (!saved) {
-      document.getElementById("saveStatus").textContent =
-        "No saved project details found.";
-      return;
-    }
-
-    const data = JSON.parse(saved);
-
-    Object.keys(data).forEach(id => {
-      const element = document.getElementById(id);
-      if (element) element.value = data[id];
-    });
-
-    document.getElementById("saveStatus").textContent =
-      "✓ Saved project details loaded.";
-  }
-
-  function clearData() {
-    if (!confirm("Clear all project details and generated prompts?")) {
-      return;
-    }
-
-    const ids = [
-      "teamName", "appName", "domain",
-      "members", "problem", "idea", "features"
-    ];
-
-    ids.forEach(id => {
-      document.getElementById(id).value = "";
-    });
-
-    for (let i = 1; i <= 6; i++) {
-      document.getElementById("prompt" + i).value = "";
-    }
-
-    document.getElementById("saveStatus").textContent =
-      "Project fields cleared. Previously saved data remains on your device.";
-  }
-
-  async function copyPrompt(id) {
-    const text = document.getElementById(id).value;
-
-    if (!text) {
-      alert("Generate the prompts first!");
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(text);
-      alert("Prompt copied successfully!");
-    } catch (error) {
-      const area = document.getElementById(id);
-      area.select();
-      document.execCommand("copy");
-      alert("Prompt copied!");
-    }
-  }
-
-  // Load previously saved details automatically.
-  window.addEventListener("DOMContentLoaded", loadData);
+EXPECTED OUTPUT:
+${stages[i].output}`;
+}
+function startWorkflow(){
+ if(!val("problem") || !val("idea")){
+  notify("Please enter your problem statement and idea first.");
+  document.getElementById(!val("problem")?"problem":"idea").focus();
+  return;
+ }
+ saveProject(false);
+ document.getElementById("workflow").classList.remove("hidden");
+ currentStage=0;
+ renderStage();
+ document.getElementById("workflow").scrollIntoView({behavior:"smooth"});
+}
+function renderStage(){
+ const s=stages[currentStage];
+ const bar=document.getElementById("stepsbar");
+ bar.innerHTML=stages.map((x,i)=>`
+  <button class="step-tab ${i===currentStage?"active":""} ${answers[i]?"done":""}" onclick="goStage(${i})">
+   <b>${answers[i]?"✓":x.icon}</b>${i+1}. ${x.short}
+  </button>`).join("");
+ document.getElementById("progressFill").style.width=((currentStage+1)/6*100)+"%";
+ const prompt=makePrompt(currentStage);
+ document.getElementById("stepPanel").innerHTML=`
+  <div class="step-content">
+   <div class="kicker">STEP ${currentStage+1} OF 6</div>
+   <h3>${s.icon} ${s.name}</h3>
+   <p>${s.intro}</p>
+   <div class="prompt-box">
+    <div class="label">YOUR CUSTOM AI PROMPT</div>
+    <p id="promptText"></p>
+   </div>
+   <div class="step-actions">
+    <button class="small-btn" onclick="copyCurrent()">Copy prompt</button>
+    <button class="small-btn" onclick="downloadCurrent()">Download prompt</button>
+   </div>
+   <div class="field" style="margin-top:24px">
+    <label for="answer">Paste the AI answer here</label>
+    <textarea class="answer-area" id="answer" placeholder="Run the prompt in Gemini or your AI tool, then paste its response here..."></textarea>
+    <span class="hint">Your answer becomes context for the next step.</span>
+   </div>
+   <div class="step-actions">
+    <button class="small-btn" onclick="saveAnswer()">Save answer</button>
+    <button class="small-btn" onclick="previousStage()" ${currentStage===0?"disabled":""}>← Previous</button>
+    <button class="btn" onclick="nextStage()">${currentStage===5?"Finish workflow":"Save & continue →"}</button>
+   </div>
+   <div class="status" id="stageStatus"></div>
+  </div>`;
+ document.getElementById("promptText").textContent=prompt;
+ document.getElementById("answer").value=answers[currentStage];
+}
+function saveAnswer(){
+ answers[currentStage]=val("answer");
+ saveProject(false);
+ document.getElementById("stageStatus").textContent="✓ Answer saved in this browser.";
+ renderBarOnly();
+}
+function renderBarOnly(){
+ document.getElementById("stepsbar").innerHTML=stages.map((x,i)=>`
+ <button class="step-tab ${i===currentStage?"active":""} ${answers[i]?"done":""}" onclick="goStage(${i})">
+ <b>${answers[i]?"✓":x.icon}</b>${i+1}. ${x.short}</button>`).join("");
+}
+function nextStage(){
+ answers[currentStage]=val("answer");
+ if(currentStage<5){
+  currentStage++;
+  renderStage();
+  document.getElementById("workflow").scrollIntoView({behavior:"smooth"});
+ } else {
+  saveProject(false);
+  notify("Workflow complete! Your final build prompt is ready.");
+  showFinal();
+ }
+}
+function previousStage(){
+ answers[currentStage]=val("answer");
+ if(currentStage>0){currentStage--;renderStage()}
+}
+function goStage(i){
+ answers[currentStage]=val("answer");
+ currentStage=i;renderStage();
+}
+function showFinal(){
+ const final=makePrompt(5);
+ document.getElementById("stepPanel").innerHTML=`
+ <div class="step-content">
+ <div class="kicker">YOUR FINAL OUTPUT</div>
+ <h3>🚀 Your product-building prompt</h3>
+ <p>Review this combined prompt, copy it and paste it into your AI coding tool.</p>
+ <div class="prompt-box"><div class="label">FINAL DEVELOPMENT PROMPT</div><p id="finalText"></p></div>
+ <div class="step-actions">
+ <button class="btn" onclick="copyFinal()">Copy final prompt</button>
+ <button class="small-btn" onclick="downloadFinal()">Download .txt</button>
+ <button class="small-btn" onclick="goStage(5)">Back to final step</button>
+ </div></div>`;
+ document.getElementById("finalText").textContent=final;
+}
+function copyCurrent(){
+ navigator.clipboard.writeText(makePrompt(currentStage)).then(()=>notify("Prompt copied!")).catch(()=>notify("Copy was blocked by your browser."));
+}
+function copyFinal(){
+ navigator.clipboard.writeText(makePrompt(5)).then(()=>notify("Final prompt copied!")).catch(()=>notify("Copy was blocked by your browser."));
+}
+function downloadText(name,text){
+ const blob=new Blob([text],{type:"text/plain"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();
+ URL.revokeObjectURL(url);
+}
+function downloadCurrent(){downloadText("prompt-step-"+(currentStage+1)+".txt",makePrompt(currentStage))}
+function downloadFinal(){downloadText("final-product-prompt.txt",makePrompt(5))}
+function saveProject(show=true){
+ const data={project:project(),answers};
+ localStorage.setItem("promptProductStudio",JSON.stringify(data));
+ if(show) notify("Project saved on this device.");
+ document.getElementById("saveStatus").textContent="✓ Saved in this browser.";
+}
+function loadProject(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("promptProductStudio"));
+  if(!saved)return;
+  Object.entries(saved.project||{}).forEach(([k,v])=>{
+   const map={team:"teamName",app:"appName",size:"teamSize"};
+   const el=document.getElementById(map[k]||k);
+   if(el)el.value=v;
+  });
+  answers=saved.answers||Array(6).fill("");
+ }catch(e){console.error("Could not load saved project",e)}
+}
+function showExample(){
+ document.getElementById("problem").value="Citizens, volunteers and local organizations struggle to coordinate community assistance because requests are scattered across different channels.";
+ document.getElementById("idea").value="An AI-powered platform that organizes community needs, connects suitable volunteers and tracks assistance until resolution.";
+ document.getElementById("teamName").value="Impact Builders";
+ document.getElementById("appName").value="Community Connect";
+ document.getElementById("domain").value="Community Welfare";
+ document.getElementById("aiRole").value="Classify requests, identify possible duplicates, recommend volunteers and summarize community needs.";
+ notify("Example project loaded. You can edit it.");
+}
+function clearProject(){
+ if(!confirm("Clear project details and saved answers from this browser?"))return;
+ ["problem","idea","teamName","appName","domain","teamSize","aiRole","notes"].forEach(id=>document.getElementById(id).value="");
+ answers=Array(6).fill("");
+ localStorage.removeItem("promptProductStudio");
+ document.getElementById("workflow").classList.add("hidden");
+ document.getElementById("saveStatus").textContent="Project cleared.";
+ notify("Project data cleared.");
+}
+function toggleMenu(){document.getElementById("navlinks").classList.toggle("open")}
+function notify(message){
+ const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2600);
+}
+window.addEventListener("DOMContentLoaded",loadProject);
 </script>
-
 </body>
 </html>
-
